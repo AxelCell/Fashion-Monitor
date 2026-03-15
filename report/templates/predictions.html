@@ -1,0 +1,19 @@
+<section class="page-section">
+  <div class="section-label">Forecast</div>
+  <h2>What's Next</h2>
+  <p>Trends gaining momentum — watch these closely.</p>
+
+  <div style="margin-top: 32px;">
+    {% for trend in predictions %}
+    <div class="prediction-item">
+      <div class="trend-header">
+        <span class="prediction-trend">{{ trend.display_name }}</span>
+        <span class="lifecycle-label {{ trend.lifecycle_stage | lower }}">{{ trend.lifecycle_stage }}</span>
+      </div>
+      {% if trend.prediction_text %}
+      <p class="prediction-text">{{ trend.prediction_text }}</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>

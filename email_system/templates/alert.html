@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fashion Alert: {{ alert_type }}</title>
+</head>
+<body style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 40px 20px; background: #fff; color: #1a1a1a;">
+  <p style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: #737373; margin-bottom: 4px;">Fashion Report · Trend Alert</p>
+  <h2 style="font-size: 1.5rem; font-weight: 400; margin: 0 0 24px 0;">{{ alert_type }}</h2>
+
+  <p style="font-size: 0.95rem; line-height: 1.8;">{{ alert_message }}</p>
+
+  {% if trend_name %}
+  <div style="margin: 24px 0; padding: 16px; background: #fafafa; border-left: 2px solid #1a1a1a;">
+    <strong style="font-size: 0.8rem;">{{ trend_name }}</strong>
+    {% if delta_value %}
+    <span style="font-size: 0.75rem; color: #16a34a; margin-left: 8px;">+{{ delta_value | round(1) }} pts</span>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <hr style="border: none; border-top: 1px solid #e5e5e5; margin: 32px 0;">
+  <p style="font-size: 0.72rem; color: #9ca3af;">Fashion Report · Automated Alert</p>
+</body>
+</html>

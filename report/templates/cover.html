@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="cover">
+  <!-- Background photo collage -->
+  <div class="cover-bg">
+    {% for img in cover_images[:6] %}
+    <img src="{{ img }}" alt="Fashion trend">
+    {% endfor %}
+  </div>
+
+  <!-- Logo top-left -->
+  <img class="cover-logo" src="{{ logo_src }}" alt="Fashion Report">
+
+  <!-- Title block bottom -->
+  <div class="cover-content">
+    <div class="section-label">Issue #{{ issue_number }} &nbsp;·&nbsp; {{ season_label }}</div>
+    <h1 class="cover-title">Fashion<br>Report</h1>
+    <div class="cover-subtitle">{{ report_date }} &nbsp;·&nbsp; {{ trend_count }} trends tracked</div>
+  </div>
+</section>
+{% endblock %}

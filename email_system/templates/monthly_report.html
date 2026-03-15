@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fashion Report #{{ issue_number }}</title>
+</head>
+<body style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 40px 20px; background: #fff; color: #1a1a1a;">
+  <h1 style="font-size: 2rem; font-weight: 400; letter-spacing: -0.02em;">Fashion Report</h1>
+  <p style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: #737373;">Issue #{{ issue_number }} &nbsp;·&nbsp; {{ season_label }}</p>
+
+  <p style="margin-top: 32px; line-height: 1.8; font-size: 0.95rem;">
+    Hi {{ name }},<br><br>
+    This month's Fashion Report is ready. The full PDF is attached with {{ trend_count }} trends
+    across womenswear, menswear, accessories, and a personalized color guide for your skin tone.
+  </p>
+
+  <div style="margin: 32px 0; border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5; padding: 20px 0;">
+    <p style="font-size: 0.8rem; color: #404040; margin: 0 0 8px 0;"><strong>This issue:</strong></p>
+    {% for trend in top_trends %}
+    <p style="font-size: 0.82rem; color: #737373; margin: 4px 0;">{{ loop.index }}. {{ trend.display_name }} &nbsp;
+      <span style="font-size: 0.72rem; background: #1a1a1a; color: #fff; padding: 1px 6px; border-radius: 2px;">{{ trend.score | round(0) | int }}</span>
+    </p>
+    {% endfor %}
+  </div>
+
+  <p style="font-size: 0.82rem; color: #737373; line-height: 1.7;">
+    Open the attached PDF for the full Pinterest-style mood board report with images,
+    color swatches, and trend forecasts.
+  </p>
+
+  <hr style="border: none; border-top: 1px solid #e5e5e5; margin: 32px 0;">
+
+  <p style="font-size: 0.72rem; color: #9ca3af; line-height: 1.6;">
+    <a href="https://fashionreport.local/unsubscribe?token={{ unsubscribe_token }}" style="color: #9ca3af;">Unsubscribe</a>
+  </p>
+</body>
+</html>

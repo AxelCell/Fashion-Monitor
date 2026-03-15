@@ -1,0 +1,21 @@
+<section class="page-section">
+  <div class="section-label">Trends</div>
+  <h2>What's Fading</h2>
+  <p>These looks are on their way out — time to shop smart.</p>
+
+  <div class="fading-grid">
+    {% for trend in fading_trends %}
+    <div class="fading-item">
+      <h3>{{ trend.display_name }}</h3>
+      <div class="image-grid">
+        {% for img_src in trend.image_srcs[:3] %}
+        <img src="{{ img_src }}" alt="{{ trend.display_name }}">
+        {% endfor %}
+      </div>
+      {% if trend.fading_note %}
+      <p class="fading-note">{{ trend.fading_note }}</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>

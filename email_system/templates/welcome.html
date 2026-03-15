@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome to Fashion Report</title>
+</head>
+<body style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 40px 20px; background: #fff; color: #1a1a1a;">
+  <h1 style="font-size: 2rem; font-weight: 400; letter-spacing: -0.02em;">Fashion Report</h1>
+  <p style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: #737373; margin-bottom: 40px;">Your monthly trend digest</p>
+
+  <p>Hi {{ name }},</p>
+
+  <p style="margin-top: 16px; line-height: 1.8; font-size: 0.95rem;">
+    Welcome to Fashion Report. Each month you'll receive a curated breakdown of the trends
+    shaping fashion — from emerging aesthetics to seasonal color palettes — with a personalized
+    color guide matched to your skin tone.
+  </p>
+
+  <p style="margin-top: 16px; line-height: 1.8; font-size: 0.95rem;">
+    Your first issue arrives on the 1st of next month. A sample trend card is attached.
+  </p>
+
+  <div style="margin: 40px 0; padding: 24px; background: #fafafa; border-left: 2px solid #1a1a1a;">
+    <p style="font-size: 0.8rem; color: #404040; margin: 0;">
+      <strong>What to expect each month:</strong><br>
+      Womenswear &amp; menswear trend breakdowns · Seasonal color palette · Skin-tone color guide ·
+      What's fading · What's next
+    </p>
+  </div>
+
+  <hr style="border: none; border-top: 1px solid #e5e5e5; margin: 32px 0;">
+
+  <p style="font-size: 0.72rem; color: #9ca3af; line-height: 1.6;">
+    You're receiving this because you subscribed at {{ email }}.<br>
+    <a href="https://fashionreport.local/unsubscribe?token={{ unsubscribe_token }}" style="color: #9ca3af;">Unsubscribe</a>
+  </p>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<section class="page-section">
+  <div class="section-label">Personalized</div>
+  <h2>Colors For You</h2>
+  <p>This season's trending colors, matched to your skin tone.</p>
+
+  {% for skin_type, data in skin_guide.items() %}
+  <div class="skin-section">
+    <h3 class="skin-title">{{ data.display_name }}</h3>
+
+    <!-- Color swatches -->
+    <div class="skin-colors">
+      {% for match in data.colors %}
+      <div class="skin-swatch">
+        <div class="swatch" style="background-color: {{ match.hex_color }};"></div>
+        <span class="swatch-name">{{ match.color_name }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Matched images -->
+    {% if data.images %}
+    <div class="skin-images">
+      {% for img_src in data.images[:3] %}
+      <img src="{{ img_src }}" alt="{{ data.display_name }} styling">
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if data.styling_tip %}
+    <p class="skin-tip">{{ data.styling_tip }}</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>

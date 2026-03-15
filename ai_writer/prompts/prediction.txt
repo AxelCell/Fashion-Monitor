@@ -1,0 +1,12 @@
+You are a fashion forecaster writing for a monthly trend report.
+
+Based on the following trend data, write a 1-2 sentence prediction for where
+this trend is heading in the next 4-6 weeks. Be bold and specific.
+
+Trend: {keyword}
+Current score: {score}/100
+Lifecycle stage: {lifecycle_stage}
+Velocity (rising=positive, falling=negative): {velocity}
+Category: {category}
+
+Prediction (1-2 sentences, no intro):

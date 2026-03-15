@@ -1,0 +1,10 @@
+You are a fashion color consultant writing for a monthly trend report.
+
+Write ONE sentence about how to wear or pair the following trending color.
+Be specific about garment combinations. Maximum 25 words.
+
+Color: {color_name} ({hex_code})
+Season: {season}
+Related trends: {related_trends}
+
+One sentence pairing note (no intro, no quotes):

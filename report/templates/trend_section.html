@@ -1,0 +1,24 @@
+{% for trend in trends %}
+<section class="trend-section">
+  <div class="section-label">{{ trend.gender_segment | upper }} &nbsp;·&nbsp; {{ trend.category | upper }}</div>
+
+  <div class="trend-header">
+    <h2 class="trend-name">{{ trend.display_name }}</h2>
+    <span class="score-badge">{{ trend.final_score | round(0) | int }}/100</span>
+    <span class="lifecycle-label {{ trend.lifecycle_stage | lower }}">{{ trend.lifecycle_stage }}</span>
+  </div>
+
+  <!-- 3×3 image grid -->
+  <div class="image-grid">
+    {% for img_src in trend.image_srcs[:9] %}
+    <img src="{{ img_src }}" alt="{{ trend.display_name }}">
+    {% endfor %}
+  </div>
+
+  {% if trend.description %}
+  <p class="trend-description editorial">{{ trend.description }}</p>
+  {% endif %}
+
+  <div class="divider"></div>
+</section>
+{% endfor %}

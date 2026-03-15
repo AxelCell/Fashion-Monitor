@@ -1,0 +1,70 @@
+/* Fashion Report — WeasyPrint / Print Overrides */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@page :first {
+  margin: 0;
+}
+
+body {
+  max-width: 100%;
+  width: 210mm;
+}
+
+/* Force page breaks at section boundaries */
+.page-section,
+.trend-section,
+.back-cover {
+  page-break-before: always;
+  page-break-inside: avoid;
+}
+
+.cover {
+  page-break-before: avoid;
+  height: 297mm;
+}
+
+/* Prevent orphaned headers */
+h1, h2, h3 {
+  page-break-after: avoid;
+}
+
+/* Prevent images splitting across pages */
+.image-grid {
+  page-break-inside: avoid;
+}
+
+.skin-section {
+  page-break-inside: avoid;
+}
+
+.prediction-item {
+  page-break-inside: avoid;
+}
+
+/* WeasyPrint: embed fonts via @font-face if needed */
+/* Fallback to system serif/sans since fonts may not be available */
+:root {
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-body: Arial, Helvetica, sans-serif;
+}
+
+/* Ensure images fill properly in PDF */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.image-grid img {
+  height: 240px !important;
+}
+
+/* Remove shadows/transitions for PDF */
+* {
+  box-shadow: none !important;
+  transition: none !important;
+  animation: none !important;
+}

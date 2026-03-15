@@ -1,0 +1,9 @@
+You are a personal stylist writing for a fashion report's skin type color guide.
+
+Write ONE sentence of styling advice for someone with {skin_type_display} skin tone
+wearing the color {color_name} ({hex_code}).
+
+Focus on: what to pair it with, what finish or fabric works best, or what to avoid.
+Maximum 20 words. Be direct and actionable.
+
+One sentence (no intro, no quotes):

@@ -1,0 +1,186 @@
+/* Fashion Report — Pinterest Mood Board Style */
+
+:root {
+  --white: #FFFFFF;
+  --off-white: #FAFAFA;
+  --black: #0A0A0A;
+  --gray-100: #F5F5F5;
+  --gray-300: #D4D4D4;
+  --gray-500: #737373;
+  --gray-700: #404040;
+  --accent: #1A1A1A;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', 'DM Sans', system-ui, sans-serif;
+  --gap: 4px;
+  --section-pad: 48px;
+  --page-width: 794px; /* A4 width at 96dpi */
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: var(--page-width);
+  margin: 0 auto;
+}
+
+/* ── Typography ─────────────────────────────────────────────────────────── */
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 400; letter-spacing: -0.02em; }
+h1 { font-size: 3.5rem; line-height: 1.0; }
+h2 { font-size: 2rem; line-height: 1.15; margin-bottom: 8px; }
+h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: 4px; }
+p  { font-size: 0.82rem; color: var(--gray-700); line-height: 1.7; }
+.small { font-size: 0.72rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.08em; }
+.editorial { font-family: var(--font-heading); font-style: italic; font-size: 0.92rem; color: var(--gray-700); }
+
+/* ── Page sections ──────────────────────────────────────────────────────── */
+.page-section {
+  padding: var(--section-pad);
+  page-break-before: always;
+  min-height: 100vh;
+}
+.page-section:first-child { page-break-before: avoid; }
+
+/* ── Image grid (3x3 Pinterest style) ───────────────────────────────────── */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  margin: 20px 0;
+}
+.image-grid img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+.image-grid img:first-child {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  height: 244px;
+}
+
+/* ── Trend card ─────────────────────────────────────────────────────────── */
+.trend-section {
+  padding: var(--section-pad);
+  page-break-before: always;
+}
+.trend-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.trend-name { font-family: var(--font-heading); font-size: 2.2rem; }
+.score-badge {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+.lifecycle-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gray-500);
+  border: 1px solid var(--gray-300);
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+.lifecycle-label.emerging { color: #16a34a; border-color: #16a34a; }
+.lifecycle-label.rising   { color: #2563eb; border-color: #2563eb; }
+.lifecycle-label.peak     { color: #dc2626; border-color: #dc2626; }
+.lifecycle-label.declining{ color: #9ca3af; border-color: #9ca3af; }
+.trend-description { margin-top: 12px; max-width: 520px; }
+
+/* ── Cover ──────────────────────────────────────────────────────────────── */
+.cover {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--section-pad);
+  page-break-before: avoid;
+  overflow: hidden;
+}
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  z-index: 0;
+}
+.cover-bg img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55); }
+.cover-content { position: relative; z-index: 1; color: var(--white); }
+.cover-title { font-family: var(--font-heading); font-size: 4rem; line-height: 1.0; color: var(--white); }
+.cover-subtitle { font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 8px; color: rgba(255,255,255,0.8); }
+.cover-logo { position: absolute; top: var(--section-pad); left: var(--section-pad); z-index: 1; height: 40px; }
+
+/* ── Color palette swatches ─────────────────────────────────────────────── */
+.palette-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.swatch-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.swatch {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid var(--gray-300);
+}
+.swatch-name { font-size: 0.65rem; text-align: center; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.05em; max-width: 70px; }
+.swatch-hex  { font-size: 0.6rem; color: var(--gray-300); font-family: monospace; }
+
+/* ── Skin type guide ────────────────────────────────────────────────────── */
+.skin-section { margin-bottom: 40px; }
+.skin-title { font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 12px; }
+.skin-colors { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.skin-swatch { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.skin-swatch .swatch { width: 48px; height: 48px; }
+.skin-images { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: 10px; }
+.skin-images img { width: 100%; height: 140px; object-fit: cover; }
+.skin-tip { font-size: 0.75rem; font-style: italic; color: var(--gray-700); margin-top: 6px; }
+
+/* ── What's Fading ──────────────────────────────────────────────────────── */
+.fading-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 20px; }
+.fading-item .image-grid { grid-template-columns: repeat(3, 1fr); }
+.fading-item .image-grid img { height: 120px; }
+.fading-note { font-size: 0.75rem; color: var(--gray-500); font-style: italic; margin-top: 6px; }
+
+/* ── Predictions ────────────────────────────────────────────────────────── */
+.prediction-item { border-left: 2px solid var(--black); padding-left: 16px; margin-bottom: 24px; }
+.prediction-trend { font-family: var(--font-heading); font-size: 1.2rem; }
+.prediction-text { margin-top: 4px; font-size: 0.8rem; }
+
+/* ── Back cover ─────────────────────────────────────────────────────────── */
+.back-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 100vh;
+  padding: var(--section-pad);
+  page-break-before: always;
+}
+.back-cover img { height: 60px; margin-bottom: 24px; }
+.back-cover h2 { font-size: 1.6rem; margin-bottom: 12px; }
+.back-cover p  { max-width: 380px; margin-bottom: 8px; }
+
+/* ── Section divider ────────────────────────────────────────────────────── */
+.divider { width: 40px; height: 1px; background: var(--black); margin: 20px 0; }
+.section-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gray-500); margin-bottom: 4px; }

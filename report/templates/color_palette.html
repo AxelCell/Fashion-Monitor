@@ -1,0 +1,25 @@
+<section class="page-section">
+  <div class="section-label">Color</div>
+  <h2>Seasonal Palette</h2>
+  <p>The colors defining this season, ranked by trend momentum.</p>
+
+  <div class="palette-grid">
+    {% for color in palette_colors %}
+    <div class="swatch-item">
+      <div class="swatch" style="background-color: {{ color.hex_code }};"></div>
+      <span class="swatch-name">{{ color.color_name }}</span>
+      <span class="swatch-hex">{{ color.hex_code }}</span>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% for color in palette_colors %}
+  {% if color.ai_pairing_note %}
+  <div style="margin-bottom: 12px;">
+    <strong style="font-size: 0.75rem;">{{ color.color_name }}</strong>
+    <span class="swatch" style="background-color:{{ color.hex_code }}; width:14px; height:14px; border-radius:50%; display:inline-block; margin:0 4px; vertical-align:middle;"></span>
+    <span style="font-size: 0.78rem; color: #555;">{{ color.ai_pairing_note }}</span>
+  </div>
+  {% endif %}
+  {% endfor %}
+</section>

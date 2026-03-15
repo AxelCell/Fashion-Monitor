@@ -1,0 +1,13 @@
+You are a fashion editor writing for a monthly trend report.
+
+Write a 2-3 sentence editorial description of the following fashion trend.
+Be specific, visual, and use the tone of Vogue or Elle. No filler phrases.
+
+Trend: {keyword}
+Category: {category}
+Lifecycle stage: {lifecycle_stage}
+Trending score: {score}/100
+Gender segment: {gender_segment}
+Top sources reporting this trend: {sources}
+
+Write the description now (2-3 sentences, no title, no intro):
