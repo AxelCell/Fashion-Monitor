@@ -117,16 +117,31 @@ def render_full_html(report_context: dict) -> str:
     return full_html
 
 
+def _strip_images_from_trends(trends: list[dict], max_trends: int = 10) -> list[dict]:
+    """Strip base64 images from trends to keep emails lightweight."""
+    stripped = []
+    for t in trends[:max_trends]:
+        clean = {**t, "image_srcs": []}
+        stripped.append(clean)
+    return stripped
+
+
 def render_email_html(report_context: dict, subscriber: dict) -> str:
     """
     Render a personalized email-safe HTML version of the report.
-    Skin type section is shown first, based on subscriber.skin_type.
+    Strips base64 images to keep email size under limits.
     """
-    # Personalize: put subscriber's skin type first
     skin_type = subscriber.get("skin_type", "")
     gender_pref = subscriber.get("gender_pref", "unisex")
 
     ctx = dict(report_context)
+
+    # Strip heavy base64 images — emails must be lightweight
+    ctx["cover_images"] = []
+    ctx["womenswear_trends"] = _strip_images_from_trends(ctx.get("womenswear_trends", []))
+    ctx["menswear_trends"] = _strip_images_from_trends(ctx.get("menswear_trends", []))
+    ctx["unisex_trends"] = _strip_images_from_trends(ctx.get("unisex_trends", []))
+    ctx["accessory_trends"] = _strip_images_from_trends(ctx.get("accessory_trends", []))
 
     # Filter trends by gender pref
     if gender_pref == "womenswear":
